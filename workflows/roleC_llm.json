@@ -1,1 +1,146 @@
-{ "todo": "Samara: export your n8n stuff here" }
+{
+  "name": "Role C - LLM",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "6914adf8-89f3-4087-8dc2-5c15b5e49a3c",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Samara (Role C) - Box 1: Build the prompt for Gemini\nconst items = $input.all();\n\nreturn items.map(item => {\n  const data = item.json;\n  const map = data.map;\n  const recentConflicts = (data.conflicts || []).slice(-10);\n\n  const prompt = `You are helping a map-colouring CSP solver that got stuck (stalled).\nSuggest a better ordering of regions and colours so backtracking finishes faster.\n\nMap regions (must include ALL of them once): ${JSON.stringify(map.regions)}\nAdjacency (neighbours): ${JSON.stringify(map.adjacency)}\nAvailable colours (must include ALL of them once): ${JSON.stringify(map.colours)}\nRecent conflicts where it got stuck: ${JSON.stringify(recentConflicts)}\n\nNote: Put regions with the most neighbours (highest degree) first.\n\nReply ONLY with valid JSON in this exact format, no markdown or extra text:\n{\n  \"regionOrder\": [\"region1\", \"region2\"],\n  \"colourOrder\": [\"colour1\", \"colour2\"]\n}`;\n\n  return {\n    json: {\n      ...data,\n      geminiPrompt: prompt\n    }\n  };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        224,
+        0
+      ],
+      "id": "61fd39b6-1560-4bd7-b954-27cc991865bb",
+      "name": "Build Prompt"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=TheAPIKey",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ contents: [{ parts: [{ text: $json.geminiPrompt }] }] }) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        448,
+        0
+      ],
+      "id": "a990cdbf-a500-43c7-ab9b-614bbacb43b9",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Role C\nconst items = $input.all();\n\nreturn items.map((item, index) => {\n  // Grab the original map and options from Box 1\n  const prevData = $('Build Prompt').all()[index].json;\n  const map = prevData.map;\n  const oldOptions = prevData.options || {};\n\n  // Get text from Gemini's reply\n  let rawText = item.json?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';\n\n  // Remove ```json markdown fences if Gemini added them\n  rawText = rawText.replace(/```json/gi, '').replace(/```/g, '').trim();\n\n  let parsed = {};\n  try {\n    parsed = JSON.parse(rawText);\n  } catch (e) {\n    parsed = {};\n  }\n\n  // Check that Gemini included every region and colour once\n  const validRegions = Array.isArray(parsed.regionOrder) &&\n    parsed.regionOrder.length === map.regions.length &&\n    new Set(parsed.regionOrder).size === map.regions.length &&\n    parsed.regionOrder.every(r => map.regions.includes(r));\n\n  const validColours = Array.isArray(parsed.colourOrder) &&\n    parsed.colourOrder.length === map.colours.length &&\n    new Set(parsed.colourOrder).size === map.colours.length &&\n    parsed.colourOrder.every(c => map.colours.includes(c));\n\n  const guidance = {};\n  if (validRegions) guidance.regionOrder = parsed.regionOrder;\n  if (validColours) guidance.colourOrder = parsed.colourOrder;\n\n  // Output the exact format needed for the next retry\n  return {\n    json: {\n      map,\n      options: {\n        ...oldOptions,\n        guidance,\n        retries: (oldOptions.retries || 0) + 1,\n        llmCalls: (oldOptions.llmCalls || 0) + 1\n      }\n    }\n  };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        672,
+        0
+      ],
+      "id": "58da8934-7499-46cb-933d-c154a6527154",
+      "name": "Parse Reply"
+    }
+  ],
+  "pinData": {
+    "When clicking ‘Execute workflow’": [
+      {
+        "json": {
+          "map": {
+            "regions": [
+              "WA",
+              "NT",
+              "SA"
+            ],
+            "adjacency": {
+              "WA": [
+                "NT",
+                "SA"
+              ],
+              "NT": [
+                "WA",
+                "SA"
+              ],
+              "SA": [
+                "WA",
+                "NT"
+              ]
+            },
+            "colours": [
+              "red",
+              "green",
+              "blue"
+            ]
+          },
+          "conflicts": [
+            "SA cannot be red",
+            "SA cannot be green"
+          ],
+          "status": "stalled"
+        }
+      }
+    ]
+  },
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Build Prompt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Prompt": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Parse Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "2ed55a35-4667-4b09-b112-8eeedc5a11b2",
+  "meta": {
+    "instanceId": "4dc99838770fc4e884b9a5b69fa27b1ee455adefffba9c69f74925139d7d4b89"
+  },
+  "nodeGroups": [],
+  "id": "eTjONXe1NsfTakcA",
+  "tags": []
+}
