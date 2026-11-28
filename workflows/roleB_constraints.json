@@ -1,1 +1,61 @@
-{ "todo": "Afeefa: export your n8n stuff here" }
+{
+  "name": "Role B - Map Input",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "map-colouring",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "8178605d-a948-475d-be2b-58e2fe28e5ae",
+      "name": "Webhook",
+      "webhookId": "078dd979-ad7a-4280-bbc9-d18631eb57a0"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Role B - Afeefa: checks the map sent to the webhook before solving\n\n// makes sure the map is set up properly before we try to solve it\nfunction validateMap(map) {\n  const errors = [];\n  if (!Array.isArray(map.regions) || !map.adjacency || !Array.isArray(map.colours)) {\n    errors.push('Map needs regions, adjacency and colours');\n    return errors;\n  }\n  for (const region of map.regions) {\n    for (const neighbour of map.adjacency[region] || []) {\n      if (!map.regions.includes(neighbour)) {\n        errors.push(`${neighbour} is not in the regions list`);\n      } else if (!(map.adjacency[neighbour] || []).includes(region)) {\n        errors.push(`${region}-${neighbour} is only listed one way`);\n      }\n    }\n  }\n  return errors;\n}\n\n// the webhook puts the map inside \"body\"\nreturn $input.all().map(item => {\n  const input = item.json.body ?? item.json;\n  const map = input.map ?? input;\n  const errors = validateMap(map);\n  return { json: { map, options: input.options ?? {}, valid: errors.length === 0, errors } };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        224,
+        0
+      ],
+      "id": "19855379-dd5f-401e-938e-8d6a3c50be85",
+      "name": "Validate Map"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Validate Map",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "4d051b37-8360-49f4-81c9-316cfa23716d",
+  "meta": {
+    "instanceId": "9a3e50e1e000e5d2962ce97178bf2908129f0806bf9b7892b5c966f5f8cd55d9"
+  },
+  "nodeGroups": [],
+  "id": "awUfage05XPj5mlp",
+  "tags": []
+}
