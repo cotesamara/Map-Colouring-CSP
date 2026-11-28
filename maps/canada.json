@@ -1,1 +1,20 @@
-{ "todo": "Afeefa: put canada or us map here" }
+{
+  "name": "canada",
+  "regions": ["BC","AB","SK","MB","ON","QC","NB","NS","PE","NL","YT","NT","NU"],
+  "adjacency": {
+    "BC": ["AB","YT","NT"],
+    "AB": ["BC","SK","NT"],
+    "SK": ["AB","MB","NT","NU"],
+    "MB": ["SK","ON","NU"],
+    "ON": ["MB","QC"],
+    "QC": ["ON","NB","NL"],
+    "NB": ["QC","NS"],
+    "NS": ["NB"],
+    "PE": [],
+    "NL": ["QC"],
+    "YT": ["BC","NT"],
+    "NT": ["YT","BC","AB","SK","NU"],
+    "NU": ["NT","SK","MB"]
+  },
+  "colours": ["red","green","blue"]
+}

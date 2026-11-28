@@ -1,1 +1,14 @@
-{ "todo": "Afeefa: put australia map here" }
+{
+  "name": "australia",
+  "regions": ["WA", "NT", "SA", "Q", "NSW", "V", "T"],
+  "adjacency": {
+    "WA": ["NT", "SA"],
+    "NT": ["WA", "SA", "Q"],
+    "SA": ["WA", "NT", "Q", "NSW", "V"],
+    "Q": ["NT", "SA", "NSW"],
+    "NSW": ["Q", "SA", "V"],
+    "V": ["SA", "NSW"],
+    "T": []
+  },
+  "colours": ["red", "green", "blue"]
+}
