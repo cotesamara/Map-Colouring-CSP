@@ -1,0 +1,104 @@
+{
+  "name": "Part D. Logging and Evaluation",
+  "nodes": [
+    {
+      "parameters": {
+        "jsCode": "// Role D - Logging and Evaluation\n\nconst results = [];\n\nfor (const item of $input.all()) {\n    const data = item.json;\n    const map = data.map;\n    const assignment = data.assignment || {};\n\n    // Check if the final colouring is valid\n    let valid = null;\n\n    if (map.regions && map.adjacency && map.colours) {\n        valid = map.regions.every(region =>\n            map.colours.includes(assignment[region]) &&\n            map.adjacency[region].every(neighbour =>\n                assignment[region] !== assignment[neighbour]\n            )\n        );\n    }\n\n    // Record the results of the solver\n    const log = {\n        map: map.name,\n        timestamp: new Date().toISOString(),\n        status: data.status,\n        success: data.status === \"solved\" && valid === true,\n        validColouring: valid,\n        steps: data.steps,\n        backtracks: data.backtracks,\n        retries: data.retries,\n        llmCalls: data.llmCalls,\n        llmUsed: data.llmCalls > 0,\n        assignment: assignment\n    };\n\n    results.push({ json: log });\n}\n\nreturn results;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        624,
+        0
+      ],
+      "id": "59363f71-8945-4d18-8b39-f1d6ec87835b",
+      "name": "Log Results"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Bryson: put your backtracking code here\n\n// Temporary checker (or not, if sufficient). Feel free to replace with equivalent when integrating.\nfunction isValid(region, colour, assignment, adjacency) {\n    return adjacency[region].every(neighbour => assignment[neighbour] !== colour);\n}\n\nfunction shuffle(values) {\n    const result = [...values];\n    for (let i = result.length - 1; i > 0; i--) {\n        const j = Math.floor(Math.random() * (i + 1));\n        [result[i], result[j]] = [result[j], result[i]];\n    }\n    return result;\n}\n\nfunction solve(map, options = {}) {\n    const { stepLimit = 1000, randomize = false, guidance = {}, retries = 0,\n        llmCalls = 0, checker = isValid } = options;\n    if (!Number.isInteger(stepLimit) || stepLimit < 0) throw new Error('Invalid step limit');\n    // Accept guidance only if it is a complete permutation of the original list.\n    function order(values, suggested) {\n        if (Array.isArray(suggested) && suggested.length === values.length &&\n            new Set(suggested).size === values.length && suggested.every(v => values.includes(v))) {\n            return [...suggested];\n        }\n        return randomize ? shuffle(values) : [...values];\n    }\n    const regions = order(map.regions, guidance.regionOrder);\n    const colours = order(map.colours, guidance.colourOrder);\n    const assignment = Object.create(null);\n    let steps = 0, backtracks = 0;\n    const conflicts = [];\n    const trace = [];\n\n    function backtrack(index) {\n        if (index === regions.length) return 'solved';\n        const region = regions[index];\n        for (const colour of colours) {\n            if (steps >= stepLimit) {\n                return 'stalled';\n                //reset step limit? stepLimit += initialStepLimit;\n                //does llm solve the rest or just do a part?\n                //llmCalls++;\n                //return askLLM(assignment, map.adjacency);\n            }\n            steps++;\n            if (!checker(region, colour, assignment, map.adjacency)) {\n                conflicts.push(`${region} cannot be ${colour}`);\n                continue;\n            }\n            assignment[region] = colour;\n            trace.push({ action: 'assign', region, colour });\n            const status = backtrack(index + 1);\n            // Preserve the partial assignment when the budget runs out.\n            if (status === 'unsatisfiable') {\n                // undo and get ready to try the next colour\n                delete assignment[region];\n                backtracks++;\n                trace.push({ action: 'undo', region, colour });\n            }\n            else // stalled or solved\n                return status;\n        }\n        return 'unsatisfiable';\n    }\n\n    const status = backtrack(0);\n    return { assignment: { ...assignment }, conflicts, steps, retries, llmCalls,\n        status, backtracks, trace };\n}\n\n\n\n\n// n8n Code node (Run Once for All Items).\n// Input may be a direct map or { map, options }; Webhook bodies are supported.\nreturn $input.all().map(item => {\n    const input = item.json.body ?? item.json;\n    const map = input.map ?? input;\n    const options = input.options ?? {};\n    return { json: { map, options, ...solve(map, options) } };\n});\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        416,
+        0
+      ],
+      "id": "91b62853-a9a0-4e50-8948-39cbed7dd613",
+      "name": "Search Solver (brysons code)"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"map\": {\n    \"name\": \"hard_random\",\n    \"regions\": [\"R1\", \"R2\", \"R3\", \"R4\", \"R5\", \"R6\", \"R7\", \"R8\", \"R9\", \"R10\", \"R11\", \"R12\", \"R13\", \"R14\", \"R15\", \"R16\"],\n    \"adjacency\": {\n      \"R1\": [\"R3\", \"R4\", \"R16\"],\n      \"R2\": [\"R5\", \"R10\", \"R14\"],\n      \"R3\": [\"R1\", \"R10\"],\n      \"R4\": [\"R1\"],\n      \"R5\": [\"R2\", \"R9\", \"R15\", \"R16\"],\n      \"R6\": [],\n      \"R7\": [\"R14\"],\n      \"R8\": [],\n      \"R9\": [\"R5\", \"R12\", \"R15\"],\n      \"R10\": [\"R2\", \"R3\", \"R12\", \"R16\"],\n      \"R11\": [],\n      \"R12\": [\"R9\", \"R10\", \"R15\"],\n      \"R13\": [\"R16\"],\n      \"R14\": [\"R2\", \"R7\", \"R15\"],\n      \"R15\": [\"R5\", \"R9\", \"R12\", \"R14\"],\n      \"R16\": [\"R1\", \"R5\", \"R10\", \"R13\"]\n    },\n    \"colours\": [\"red\", \"green\", \"blue\"]\n  },\n  \"options\": {\n    \"stepLimit\": 1000,\n    \"randomize\": false\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        208,
+        0
+      ],
+      "id": "bca06440-095c-488e-8c7d-cdcdd305c2ab",
+      "name": "Edit Fields Australia Map"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "e2422bda-63e3-4b38-80c4-e79962bef0f7",
+      "name": "Manual Trigger"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Search Solver (brysons code)": {
+      "main": [
+        [
+          {
+            "node": "Log Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields Australia Map": {
+      "main": [
+        [
+          {
+            "node": "Search Solver (brysons code)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields Australia Map",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "e55c6cd6-0cd9-4bbc-ab90-304cbf9b6a33",
+  "meta": {
+    "instanceId": "92cb30f9de19608052243c0407dad613f21da938432851c2bac284dcdc50ff3a"
+  },
+  "id": "SVm5gnobskUgNzbh",
+  "tags": []
+}
