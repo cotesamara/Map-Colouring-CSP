@@ -1,0 +1,2252 @@
+[
+  {
+    "id": "australia_1",
+    "map": "australia",
+    "trial": 1,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "NT",
+          "T",
+          "NSW",
+          "V",
+          "SA",
+          "Q",
+          "WA"
+        ],
+        "colourOrder": [
+          "blue",
+          "green",
+          "red"
+        ]
+      }
+    }
+  },
+  {
+    "id": "australia_2",
+    "map": "australia",
+    "trial": 2,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "V",
+          "T",
+          "NT",
+          "WA",
+          "SA",
+          "Q",
+          "NSW"
+        ],
+        "colourOrder": [
+          "green",
+          "blue",
+          "red"
+        ]
+      }
+    }
+  },
+  {
+    "id": "australia_3",
+    "map": "australia",
+    "trial": 3,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "Q",
+          "WA",
+          "V",
+          "NT",
+          "SA",
+          "T",
+          "NSW"
+        ],
+        "colourOrder": [
+          "blue",
+          "green",
+          "red"
+        ]
+      }
+    }
+  },
+  {
+    "id": "australia_4",
+    "map": "australia",
+    "trial": 4,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "NT",
+          "T",
+          "Q",
+          "NSW",
+          "V",
+          "SA",
+          "WA"
+        ],
+        "colourOrder": [
+          "blue",
+          "green",
+          "red"
+        ]
+      }
+    }
+  },
+  {
+    "id": "australia_5",
+    "map": "australia",
+    "trial": 5,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "SA",
+          "NT",
+          "T",
+          "Q",
+          "WA",
+          "V",
+          "NSW"
+        ],
+        "colourOrder": [
+          "red",
+          "blue",
+          "green"
+        ]
+      }
+    }
+  },
+  {
+    "id": "australia_6",
+    "map": "australia",
+    "trial": 6,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "SA",
+          "WA",
+          "NT",
+          "NSW",
+          "T",
+          "V",
+          "Q"
+        ],
+        "colourOrder": [
+          "green",
+          "red",
+          "blue"
+        ]
+      }
+    }
+  },
+  {
+    "id": "australia_7",
+    "map": "australia",
+    "trial": 7,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "NSW",
+          "SA",
+          "T",
+          "Q",
+          "WA",
+          "NT",
+          "V"
+        ],
+        "colourOrder": [
+          "green",
+          "blue",
+          "red"
+        ]
+      }
+    }
+  },
+  {
+    "id": "australia_8",
+    "map": "australia",
+    "trial": 8,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "SA",
+          "NT",
+          "Q",
+          "T",
+          "V",
+          "NSW",
+          "WA"
+        ],
+        "colourOrder": [
+          "blue",
+          "green",
+          "red"
+        ]
+      }
+    }
+  },
+  {
+    "id": "australia_9",
+    "map": "australia",
+    "trial": 9,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "V",
+          "NT",
+          "SA",
+          "WA",
+          "Q",
+          "T",
+          "NSW"
+        ],
+        "colourOrder": [
+          "green",
+          "red",
+          "blue"
+        ]
+      }
+    }
+  },
+  {
+    "id": "australia_10",
+    "map": "australia",
+    "trial": 10,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "V",
+          "SA",
+          "NSW",
+          "Q",
+          "WA",
+          "NT",
+          "T"
+        ],
+        "colourOrder": [
+          "blue",
+          "green",
+          "red"
+        ]
+      }
+    }
+  },
+  {
+    "id": "australia_11",
+    "map": "australia",
+    "trial": 11,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "NSW",
+          "SA",
+          "WA",
+          "Q",
+          "NT",
+          "T",
+          "V"
+        ],
+        "colourOrder": [
+          "green",
+          "red",
+          "blue"
+        ]
+      }
+    }
+  },
+  {
+    "id": "australia_12",
+    "map": "australia",
+    "trial": 12,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "T",
+          "NSW",
+          "WA",
+          "NT",
+          "Q",
+          "SA",
+          "V"
+        ],
+        "colourOrder": [
+          "blue",
+          "green",
+          "red"
+        ]
+      }
+    }
+  },
+  {
+    "id": "australia_13",
+    "map": "australia",
+    "trial": 13,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "NSW",
+          "T",
+          "NT",
+          "V",
+          "WA",
+          "Q",
+          "SA"
+        ],
+        "colourOrder": [
+          "green",
+          "red",
+          "blue"
+        ]
+      }
+    }
+  },
+  {
+    "id": "australia_14",
+    "map": "australia",
+    "trial": 14,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "T",
+          "WA",
+          "V",
+          "Q",
+          "SA",
+          "NSW",
+          "NT"
+        ],
+        "colourOrder": [
+          "green",
+          "blue",
+          "red"
+        ]
+      }
+    }
+  },
+  {
+    "id": "australia_15",
+    "map": "australia",
+    "trial": 15,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "SA",
+          "WA",
+          "V",
+          "NT",
+          "Q",
+          "T",
+          "NSW"
+        ],
+        "colourOrder": [
+          "blue",
+          "red",
+          "green"
+        ]
+      }
+    }
+  },
+  {
+    "id": "australia_16",
+    "map": "australia",
+    "trial": 16,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "SA",
+          "Q",
+          "WA",
+          "NT",
+          "NSW",
+          "T",
+          "V"
+        ],
+        "colourOrder": [
+          "green",
+          "blue",
+          "red"
+        ]
+      }
+    }
+  },
+  {
+    "id": "australia_17",
+    "map": "australia",
+    "trial": 17,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "SA",
+          "T",
+          "NT",
+          "V",
+          "NSW",
+          "WA",
+          "Q"
+        ],
+        "colourOrder": [
+          "red",
+          "blue",
+          "green"
+        ]
+      }
+    }
+  },
+  {
+    "id": "australia_18",
+    "map": "australia",
+    "trial": 18,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "T",
+          "V",
+          "SA",
+          "Q",
+          "NT",
+          "NSW",
+          "WA"
+        ],
+        "colourOrder": [
+          "red",
+          "blue",
+          "green"
+        ]
+      }
+    }
+  },
+  {
+    "id": "australia_19",
+    "map": "australia",
+    "trial": 19,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "V",
+          "NT",
+          "WA",
+          "SA",
+          "NSW",
+          "T",
+          "Q"
+        ],
+        "colourOrder": [
+          "blue",
+          "green",
+          "red"
+        ]
+      }
+    }
+  },
+  {
+    "id": "australia_20",
+    "map": "australia",
+    "trial": 20,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "Q",
+          "V",
+          "NT",
+          "WA",
+          "SA",
+          "NSW",
+          "T"
+        ],
+        "colourOrder": [
+          "blue",
+          "red",
+          "green"
+        ]
+      }
+    }
+  },
+  {
+    "id": "australia_21",
+    "map": "australia",
+    "trial": 21,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "NT",
+          "NSW",
+          "T",
+          "SA",
+          "V",
+          "Q",
+          "WA"
+        ],
+        "colourOrder": [
+          "blue",
+          "green",
+          "red"
+        ]
+      }
+    }
+  },
+  {
+    "id": "australia_22",
+    "map": "australia",
+    "trial": 22,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "WA",
+          "NSW",
+          "NT",
+          "T",
+          "V",
+          "SA",
+          "Q"
+        ],
+        "colourOrder": [
+          "blue",
+          "red",
+          "green"
+        ]
+      }
+    }
+  },
+  {
+    "id": "australia_23",
+    "map": "australia",
+    "trial": 23,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "WA",
+          "T",
+          "NT",
+          "NSW",
+          "Q",
+          "V",
+          "SA"
+        ],
+        "colourOrder": [
+          "red",
+          "green",
+          "blue"
+        ]
+      }
+    }
+  },
+  {
+    "id": "australia_24",
+    "map": "australia",
+    "trial": 24,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "NSW",
+          "Q",
+          "NT",
+          "WA",
+          "SA",
+          "V",
+          "T"
+        ],
+        "colourOrder": [
+          "red",
+          "blue",
+          "green"
+        ]
+      }
+    }
+  },
+  {
+    "id": "australia_25",
+    "map": "australia",
+    "trial": 25,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "V",
+          "NSW",
+          "WA",
+          "SA",
+          "Q",
+          "T",
+          "NT"
+        ],
+        "colourOrder": [
+          "blue",
+          "green",
+          "red"
+        ]
+      }
+    }
+  },
+  {
+    "id": "canada_1",
+    "map": "canada",
+    "trial": 1,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "NU",
+          "BC",
+          "ON",
+          "QC",
+          "PE",
+          "NT",
+          "NL",
+          "SK",
+          "AB",
+          "NB",
+          "YT",
+          "NS",
+          "MB"
+        ],
+        "colourOrder": [
+          "green",
+          "red",
+          "blue"
+        ]
+      }
+    }
+  },
+  {
+    "id": "canada_2",
+    "map": "canada",
+    "trial": 2,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "BC",
+          "QC",
+          "PE",
+          "NS",
+          "NL",
+          "AB",
+          "YT",
+          "NU",
+          "ON",
+          "MB",
+          "NT",
+          "SK",
+          "NB"
+        ],
+        "colourOrder": [
+          "blue",
+          "green",
+          "red"
+        ]
+      }
+    }
+  },
+  {
+    "id": "canada_3",
+    "map": "canada",
+    "trial": 3,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "BC",
+          "NB",
+          "AB",
+          "NU",
+          "NT",
+          "NL",
+          "NS",
+          "ON",
+          "YT",
+          "MB",
+          "PE",
+          "SK",
+          "QC"
+        ],
+        "colourOrder": [
+          "green",
+          "blue",
+          "red"
+        ]
+      }
+    }
+  },
+  {
+    "id": "canada_4",
+    "map": "canada",
+    "trial": 4,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "BC",
+          "SK",
+          "NS",
+          "QC",
+          "AB",
+          "NB",
+          "NU",
+          "ON",
+          "MB",
+          "PE",
+          "NT",
+          "YT",
+          "NL"
+        ],
+        "colourOrder": [
+          "blue",
+          "red",
+          "green"
+        ]
+      }
+    }
+  },
+  {
+    "id": "canada_5",
+    "map": "canada",
+    "trial": 5,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "MB",
+          "QC",
+          "NL",
+          "PE",
+          "NU",
+          "SK",
+          "ON",
+          "NT",
+          "NS",
+          "BC",
+          "YT",
+          "AB",
+          "NB"
+        ],
+        "colourOrder": [
+          "blue",
+          "red",
+          "green"
+        ]
+      }
+    }
+  },
+  {
+    "id": "canada_6",
+    "map": "canada",
+    "trial": 6,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "NU",
+          "MB",
+          "YT",
+          "NT",
+          "NS",
+          "QC",
+          "AB",
+          "PE",
+          "NB",
+          "ON",
+          "NL",
+          "BC",
+          "SK"
+        ],
+        "colourOrder": [
+          "green",
+          "red",
+          "blue"
+        ]
+      }
+    }
+  },
+  {
+    "id": "canada_7",
+    "map": "canada",
+    "trial": 7,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "NL",
+          "MB",
+          "SK",
+          "QC",
+          "NU",
+          "NB",
+          "YT",
+          "PE",
+          "NT",
+          "NS",
+          "BC",
+          "AB",
+          "ON"
+        ],
+        "colourOrder": [
+          "red",
+          "green",
+          "blue"
+        ]
+      }
+    }
+  },
+  {
+    "id": "canada_8",
+    "map": "canada",
+    "trial": 8,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "MB",
+          "AB",
+          "NT",
+          "NB",
+          "NL",
+          "YT",
+          "ON",
+          "PE",
+          "NU",
+          "NS",
+          "BC",
+          "SK",
+          "QC"
+        ],
+        "colourOrder": [
+          "blue",
+          "green",
+          "red"
+        ]
+      }
+    }
+  },
+  {
+    "id": "canada_9",
+    "map": "canada",
+    "trial": 9,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "NB",
+          "SK",
+          "AB",
+          "YT",
+          "NL",
+          "BC",
+          "ON",
+          "NU",
+          "NS",
+          "MB",
+          "QC",
+          "NT",
+          "PE"
+        ],
+        "colourOrder": [
+          "blue",
+          "red",
+          "green"
+        ]
+      }
+    }
+  },
+  {
+    "id": "canada_10",
+    "map": "canada",
+    "trial": 10,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "YT",
+          "NU",
+          "NB",
+          "SK",
+          "ON",
+          "PE",
+          "NT",
+          "MB",
+          "NS",
+          "AB",
+          "BC",
+          "QC",
+          "NL"
+        ],
+        "colourOrder": [
+          "green",
+          "blue",
+          "red"
+        ]
+      }
+    }
+  },
+  {
+    "id": "canada_11",
+    "map": "canada",
+    "trial": 11,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "NL",
+          "ON",
+          "QC",
+          "SK",
+          "MB",
+          "NB",
+          "YT",
+          "NS",
+          "BC",
+          "NU",
+          "AB",
+          "NT",
+          "PE"
+        ],
+        "colourOrder": [
+          "blue",
+          "green",
+          "red"
+        ]
+      }
+    }
+  },
+  {
+    "id": "canada_12",
+    "map": "canada",
+    "trial": 12,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "BC",
+          "ON",
+          "NU",
+          "NT",
+          "SK",
+          "YT",
+          "PE",
+          "NB",
+          "QC",
+          "AB",
+          "MB",
+          "NL",
+          "NS"
+        ],
+        "colourOrder": [
+          "green",
+          "blue",
+          "red"
+        ]
+      }
+    }
+  },
+  {
+    "id": "canada_13",
+    "map": "canada",
+    "trial": 13,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "SK",
+          "ON",
+          "NL",
+          "AB",
+          "BC",
+          "NU",
+          "PE",
+          "QC",
+          "NB",
+          "NS",
+          "YT",
+          "MB",
+          "NT"
+        ],
+        "colourOrder": [
+          "red",
+          "green",
+          "blue"
+        ]
+      }
+    }
+  },
+  {
+    "id": "canada_14",
+    "map": "canada",
+    "trial": 14,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "NL",
+          "PE",
+          "SK",
+          "YT",
+          "BC",
+          "NT",
+          "QC",
+          "ON",
+          "NS",
+          "AB",
+          "NB",
+          "MB",
+          "NU"
+        ],
+        "colourOrder": [
+          "blue",
+          "green",
+          "red"
+        ]
+      }
+    }
+  },
+  {
+    "id": "canada_15",
+    "map": "canada",
+    "trial": 15,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "SK",
+          "NT",
+          "QC",
+          "AB",
+          "MB",
+          "BC",
+          "NS",
+          "YT",
+          "NU",
+          "ON",
+          "NB",
+          "PE",
+          "NL"
+        ],
+        "colourOrder": [
+          "blue",
+          "red",
+          "green"
+        ]
+      }
+    }
+  },
+  {
+    "id": "canada_16",
+    "map": "canada",
+    "trial": 16,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "PE",
+          "ON",
+          "MB",
+          "NT",
+          "BC",
+          "YT",
+          "AB",
+          "QC",
+          "NU",
+          "NL",
+          "NS",
+          "NB",
+          "SK"
+        ],
+        "colourOrder": [
+          "red",
+          "green",
+          "blue"
+        ]
+      }
+    }
+  },
+  {
+    "id": "canada_17",
+    "map": "canada",
+    "trial": 17,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "YT",
+          "QC",
+          "NL",
+          "SK",
+          "NB",
+          "ON",
+          "NS",
+          "AB",
+          "NT",
+          "PE",
+          "MB",
+          "BC",
+          "NU"
+        ],
+        "colourOrder": [
+          "green",
+          "blue",
+          "red"
+        ]
+      }
+    }
+  },
+  {
+    "id": "canada_18",
+    "map": "canada",
+    "trial": 18,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "NL",
+          "NB",
+          "MB",
+          "BC",
+          "NS",
+          "NT",
+          "SK",
+          "NU",
+          "QC",
+          "ON",
+          "AB",
+          "PE",
+          "YT"
+        ],
+        "colourOrder": [
+          "red",
+          "blue",
+          "green"
+        ]
+      }
+    }
+  },
+  {
+    "id": "canada_19",
+    "map": "canada",
+    "trial": 19,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "MB",
+          "YT",
+          "AB",
+          "NU",
+          "NL",
+          "NB",
+          "BC",
+          "QC",
+          "PE",
+          "ON",
+          "SK",
+          "NT",
+          "NS"
+        ],
+        "colourOrder": [
+          "red",
+          "blue",
+          "green"
+        ]
+      }
+    }
+  },
+  {
+    "id": "canada_20",
+    "map": "canada",
+    "trial": 20,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "NT",
+          "AB",
+          "NL",
+          "SK",
+          "PE",
+          "NB",
+          "QC",
+          "BC",
+          "ON",
+          "YT",
+          "MB",
+          "NU",
+          "NS"
+        ],
+        "colourOrder": [
+          "green",
+          "blue",
+          "red"
+        ]
+      }
+    }
+  },
+  {
+    "id": "canada_21",
+    "map": "canada",
+    "trial": 21,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "PE",
+          "NL",
+          "NU",
+          "YT",
+          "NB",
+          "NS",
+          "NT",
+          "BC",
+          "ON",
+          "MB",
+          "SK",
+          "AB",
+          "QC"
+        ],
+        "colourOrder": [
+          "blue",
+          "red",
+          "green"
+        ]
+      }
+    }
+  },
+  {
+    "id": "canada_22",
+    "map": "canada",
+    "trial": 22,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "PE",
+          "BC",
+          "QC",
+          "AB",
+          "NS",
+          "YT",
+          "NB",
+          "NT",
+          "NU",
+          "ON",
+          "MB",
+          "NL",
+          "SK"
+        ],
+        "colourOrder": [
+          "blue",
+          "green",
+          "red"
+        ]
+      }
+    }
+  },
+  {
+    "id": "canada_23",
+    "map": "canada",
+    "trial": 23,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "PE",
+          "NL",
+          "NS",
+          "YT",
+          "MB",
+          "ON",
+          "QC",
+          "AB",
+          "NB",
+          "SK",
+          "NT",
+          "BC",
+          "NU"
+        ],
+        "colourOrder": [
+          "red",
+          "green",
+          "blue"
+        ]
+      }
+    }
+  },
+  {
+    "id": "canada_24",
+    "map": "canada",
+    "trial": 24,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "AB",
+          "NU",
+          "NB",
+          "NL",
+          "MB",
+          "QC",
+          "NT",
+          "BC",
+          "YT",
+          "NS",
+          "SK",
+          "PE",
+          "ON"
+        ],
+        "colourOrder": [
+          "red",
+          "green",
+          "blue"
+        ]
+      }
+    }
+  },
+  {
+    "id": "canada_25",
+    "map": "canada",
+    "trial": 25,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "NU",
+          "SK",
+          "ON",
+          "MB",
+          "BC",
+          "NL",
+          "NS",
+          "NB",
+          "NT",
+          "PE",
+          "YT",
+          "AB",
+          "QC"
+        ],
+        "colourOrder": [
+          "green",
+          "blue",
+          "red"
+        ]
+      }
+    }
+  },
+  {
+    "id": "hard_random_1",
+    "map": "hard_random",
+    "trial": 1,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "R12",
+          "R3",
+          "R11",
+          "R4",
+          "R14",
+          "R5",
+          "R6",
+          "R16",
+          "R10",
+          "R13",
+          "R15",
+          "R9",
+          "R8",
+          "R1",
+          "R2",
+          "R7"
+        ],
+        "colourOrder": [
+          "green",
+          "blue",
+          "red"
+        ]
+      }
+    }
+  },
+  {
+    "id": "hard_random_2",
+    "map": "hard_random",
+    "trial": 2,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "R2",
+          "R4",
+          "R8",
+          "R1",
+          "R9",
+          "R14",
+          "R11",
+          "R10",
+          "R5",
+          "R16",
+          "R13",
+          "R7",
+          "R12",
+          "R15",
+          "R6",
+          "R3"
+        ],
+        "colourOrder": [
+          "blue",
+          "red",
+          "green"
+        ]
+      }
+    }
+  },
+  {
+    "id": "hard_random_3",
+    "map": "hard_random",
+    "trial": 3,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "R7",
+          "R2",
+          "R13",
+          "R12",
+          "R6",
+          "R4",
+          "R3",
+          "R11",
+          "R9",
+          "R1",
+          "R10",
+          "R15",
+          "R16",
+          "R5",
+          "R14",
+          "R8"
+        ],
+        "colourOrder": [
+          "green",
+          "blue",
+          "red"
+        ]
+      }
+    }
+  },
+  {
+    "id": "hard_random_4",
+    "map": "hard_random",
+    "trial": 4,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "R11",
+          "R8",
+          "R6",
+          "R12",
+          "R4",
+          "R2",
+          "R5",
+          "R14",
+          "R16",
+          "R3",
+          "R13",
+          "R15",
+          "R1",
+          "R7",
+          "R10",
+          "R9"
+        ],
+        "colourOrder": [
+          "green",
+          "blue",
+          "red"
+        ]
+      }
+    }
+  },
+  {
+    "id": "hard_random_5",
+    "map": "hard_random",
+    "trial": 5,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "R16",
+          "R2",
+          "R15",
+          "R7",
+          "R10",
+          "R4",
+          "R13",
+          "R9",
+          "R8",
+          "R12",
+          "R11",
+          "R14",
+          "R5",
+          "R1",
+          "R3",
+          "R6"
+        ],
+        "colourOrder": [
+          "green",
+          "blue",
+          "red"
+        ]
+      }
+    }
+  },
+  {
+    "id": "hard_random_6",
+    "map": "hard_random",
+    "trial": 6,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "R2",
+          "R14",
+          "R16",
+          "R5",
+          "R11",
+          "R7",
+          "R13",
+          "R15",
+          "R9",
+          "R1",
+          "R4",
+          "R3",
+          "R10",
+          "R8",
+          "R12",
+          "R6"
+        ],
+        "colourOrder": [
+          "green",
+          "red",
+          "blue"
+        ]
+      }
+    }
+  },
+  {
+    "id": "hard_random_7",
+    "map": "hard_random",
+    "trial": 7,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "R7",
+          "R6",
+          "R8",
+          "R4",
+          "R11",
+          "R5",
+          "R9",
+          "R14",
+          "R1",
+          "R12",
+          "R13",
+          "R2",
+          "R3",
+          "R16",
+          "R10",
+          "R15"
+        ],
+        "colourOrder": [
+          "blue",
+          "red",
+          "green"
+        ]
+      }
+    }
+  },
+  {
+    "id": "hard_random_8",
+    "map": "hard_random",
+    "trial": 8,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "R1",
+          "R9",
+          "R12",
+          "R3",
+          "R14",
+          "R15",
+          "R13",
+          "R7",
+          "R16",
+          "R8",
+          "R5",
+          "R2",
+          "R11",
+          "R6",
+          "R10",
+          "R4"
+        ],
+        "colourOrder": [
+          "blue",
+          "green",
+          "red"
+        ]
+      }
+    }
+  },
+  {
+    "id": "hard_random_9",
+    "map": "hard_random",
+    "trial": 9,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "R11",
+          "R1",
+          "R5",
+          "R3",
+          "R16",
+          "R6",
+          "R8",
+          "R2",
+          "R14",
+          "R12",
+          "R7",
+          "R4",
+          "R10",
+          "R9",
+          "R13",
+          "R15"
+        ],
+        "colourOrder": [
+          "red",
+          "green",
+          "blue"
+        ]
+      }
+    }
+  },
+  {
+    "id": "hard_random_10",
+    "map": "hard_random",
+    "trial": 10,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "R4",
+          "R6",
+          "R11",
+          "R2",
+          "R12",
+          "R3",
+          "R8",
+          "R5",
+          "R16",
+          "R13",
+          "R14",
+          "R7",
+          "R9",
+          "R10",
+          "R1",
+          "R15"
+        ],
+        "colourOrder": [
+          "blue",
+          "red",
+          "green"
+        ]
+      }
+    }
+  },
+  {
+    "id": "hard_random_11",
+    "map": "hard_random",
+    "trial": 11,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "R12",
+          "R13",
+          "R16",
+          "R15",
+          "R14",
+          "R4",
+          "R11",
+          "R6",
+          "R2",
+          "R9",
+          "R7",
+          "R10",
+          "R5",
+          "R3",
+          "R8",
+          "R1"
+        ],
+        "colourOrder": [
+          "blue",
+          "green",
+          "red"
+        ]
+      }
+    }
+  },
+  {
+    "id": "hard_random_12",
+    "map": "hard_random",
+    "trial": 12,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "R5",
+          "R14",
+          "R13",
+          "R9",
+          "R15",
+          "R8",
+          "R1",
+          "R16",
+          "R3",
+          "R11",
+          "R10",
+          "R12",
+          "R2",
+          "R7",
+          "R4",
+          "R6"
+        ],
+        "colourOrder": [
+          "blue",
+          "green",
+          "red"
+        ]
+      }
+    }
+  },
+  {
+    "id": "hard_random_13",
+    "map": "hard_random",
+    "trial": 13,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "R9",
+          "R11",
+          "R3",
+          "R7",
+          "R4",
+          "R5",
+          "R2",
+          "R14",
+          "R8",
+          "R13",
+          "R1",
+          "R12",
+          "R16",
+          "R6",
+          "R10",
+          "R15"
+        ],
+        "colourOrder": [
+          "blue",
+          "red",
+          "green"
+        ]
+      }
+    }
+  },
+  {
+    "id": "hard_random_14",
+    "map": "hard_random",
+    "trial": 14,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "R6",
+          "R16",
+          "R11",
+          "R14",
+          "R7",
+          "R10",
+          "R2",
+          "R12",
+          "R13",
+          "R15",
+          "R5",
+          "R4",
+          "R1",
+          "R9",
+          "R8",
+          "R3"
+        ],
+        "colourOrder": [
+          "green",
+          "blue",
+          "red"
+        ]
+      }
+    }
+  },
+  {
+    "id": "hard_random_15",
+    "map": "hard_random",
+    "trial": 15,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "R16",
+          "R6",
+          "R1",
+          "R8",
+          "R10",
+          "R9",
+          "R12",
+          "R13",
+          "R3",
+          "R7",
+          "R4",
+          "R14",
+          "R5",
+          "R11",
+          "R15",
+          "R2"
+        ],
+        "colourOrder": [
+          "green",
+          "blue",
+          "red"
+        ]
+      }
+    }
+  },
+  {
+    "id": "hard_random_16",
+    "map": "hard_random",
+    "trial": 16,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "R8",
+          "R2",
+          "R15",
+          "R1",
+          "R9",
+          "R5",
+          "R16",
+          "R6",
+          "R4",
+          "R14",
+          "R12",
+          "R10",
+          "R7",
+          "R3",
+          "R13",
+          "R11"
+        ],
+        "colourOrder": [
+          "green",
+          "blue",
+          "red"
+        ]
+      }
+    }
+  },
+  {
+    "id": "hard_random_17",
+    "map": "hard_random",
+    "trial": 17,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "R8",
+          "R13",
+          "R1",
+          "R5",
+          "R16",
+          "R11",
+          "R3",
+          "R12",
+          "R4",
+          "R14",
+          "R10",
+          "R7",
+          "R15",
+          "R6",
+          "R2",
+          "R9"
+        ],
+        "colourOrder": [
+          "blue",
+          "red",
+          "green"
+        ]
+      }
+    }
+  },
+  {
+    "id": "hard_random_18",
+    "map": "hard_random",
+    "trial": 18,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "R9",
+          "R8",
+          "R2",
+          "R5",
+          "R6",
+          "R13",
+          "R10",
+          "R14",
+          "R11",
+          "R7",
+          "R16",
+          "R4",
+          "R12",
+          "R3",
+          "R1",
+          "R15"
+        ],
+        "colourOrder": [
+          "blue",
+          "red",
+          "green"
+        ]
+      }
+    }
+  },
+  {
+    "id": "hard_random_19",
+    "map": "hard_random",
+    "trial": 19,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "R14",
+          "R15",
+          "R9",
+          "R8",
+          "R11",
+          "R7",
+          "R4",
+          "R1",
+          "R3",
+          "R13",
+          "R2",
+          "R5",
+          "R12",
+          "R10",
+          "R16",
+          "R6"
+        ],
+        "colourOrder": [
+          "red",
+          "blue",
+          "green"
+        ]
+      }
+    }
+  },
+  {
+    "id": "hard_random_20",
+    "map": "hard_random",
+    "trial": 20,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "R16",
+          "R4",
+          "R13",
+          "R3",
+          "R8",
+          "R1",
+          "R7",
+          "R11",
+          "R15",
+          "R10",
+          "R12",
+          "R2",
+          "R5",
+          "R14",
+          "R6",
+          "R9"
+        ],
+        "colourOrder": [
+          "red",
+          "green",
+          "blue"
+        ]
+      }
+    }
+  },
+  {
+    "id": "hard_random_21",
+    "map": "hard_random",
+    "trial": 21,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "R6",
+          "R2",
+          "R11",
+          "R5",
+          "R15",
+          "R7",
+          "R8",
+          "R14",
+          "R4",
+          "R9",
+          "R10",
+          "R13",
+          "R3",
+          "R12",
+          "R16",
+          "R1"
+        ],
+        "colourOrder": [
+          "blue",
+          "green",
+          "red"
+        ]
+      }
+    }
+  },
+  {
+    "id": "hard_random_22",
+    "map": "hard_random",
+    "trial": 22,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "R7",
+          "R15",
+          "R16",
+          "R5",
+          "R1",
+          "R6",
+          "R13",
+          "R8",
+          "R14",
+          "R12",
+          "R11",
+          "R9",
+          "R3",
+          "R4",
+          "R10",
+          "R2"
+        ],
+        "colourOrder": [
+          "green",
+          "red",
+          "blue"
+        ]
+      }
+    }
+  },
+  {
+    "id": "hard_random_23",
+    "map": "hard_random",
+    "trial": 23,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "R9",
+          "R1",
+          "R11",
+          "R8",
+          "R2",
+          "R10",
+          "R13",
+          "R7",
+          "R4",
+          "R15",
+          "R12",
+          "R6",
+          "R5",
+          "R3",
+          "R14",
+          "R16"
+        ],
+        "colourOrder": [
+          "blue",
+          "green",
+          "red"
+        ]
+      }
+    }
+  },
+  {
+    "id": "hard_random_24",
+    "map": "hard_random",
+    "trial": 24,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "R16",
+          "R12",
+          "R3",
+          "R9",
+          "R15",
+          "R7",
+          "R10",
+          "R13",
+          "R5",
+          "R2",
+          "R14",
+          "R4",
+          "R1",
+          "R11",
+          "R8",
+          "R6"
+        ],
+        "colourOrder": [
+          "green",
+          "red",
+          "blue"
+        ]
+      }
+    }
+  },
+  {
+    "id": "hard_random_25",
+    "map": "hard_random",
+    "trial": 25,
+    "options": {
+      "stepLimit": 1000,
+      "randomize": false,
+      "guidance": {
+        "regionOrder": [
+          "R12",
+          "R14",
+          "R10",
+          "R4",
+          "R13",
+          "R15",
+          "R9",
+          "R5",
+          "R3",
+          "R6",
+          "R8",
+          "R11",
+          "R1",
+          "R16",
+          "R7",
+          "R2"
+        ],
+        "colourOrder": [
+          "blue",
+          "red",
+          "green"
+        ]
+      }
+    }
+  }
+]

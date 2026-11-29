@@ -27,8 +27,11 @@ for (const item of $input.all()) {
         status: data.status,
         success: data.status === "solved" && valid === true,
         validColouring: valid,
-        steps: data.steps,
-        backtracks: data.backtracks,
+        //steps: data.steps,
+        //backtracks: data.backtracks,
+        // Use cumulative metrics when retries are involved
+        steps: data.totalSteps ?? data.steps,
+        backtracks: data.totalBacktracks ?? data.backtracks,
         retries: data.retries,
         llmCalls: data.llmCalls,
         llmUsed: data.llmCalls > 0,

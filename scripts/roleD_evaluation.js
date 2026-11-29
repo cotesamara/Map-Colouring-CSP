@@ -55,7 +55,8 @@ function evaluate(results, method) {
 }
 
 // Load both sets of results
-const baseline = loadResults('results_no_llm.json');
+//const baseline = loadResults('results_no_llm.json');
+const baseline = loadResults('results_no_llm_fixed.json');
 const withLLM = loadResults('results_with_llm.json');
 
 // Evaluate both methods
