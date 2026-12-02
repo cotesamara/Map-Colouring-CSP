@@ -1,0 +1,86 @@
+{
+  "name": "CP468 Map Workflow",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "1bc1a1f4-d4cf-4051-aa83-e6a0c9e8f254",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"name\": \"australia\",\n  \"regions\": [\"WA\", \"NT\", \"SA\", \"Q\", \"NSW\", \"V\", \"T\"],\n  \"adjacency\": {\n    \"WA\": [\"NT\", \"SA\"], \"NT\": [\"WA\", \"SA\", \"Q\"],\n    \"SA\": [\"WA\", \"NT\", \"Q\", \"NSW\", \"V\"],\n    \"Q\": [\"NT\", \"SA\", \"NSW\"], \"NSW\": [\"Q\", \"SA\", \"V\"],\n    \"V\": [\"SA\", \"NSW\"], \"T\": []\n  },\n  \"colours\": [\"red\", \"green\", \"blue\"]\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "f65cd5f4-46b1-4c70-b48c-1e292fd8cccc",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Temporary checker: replace with Role B's equivalent when integrating.\nfunction isValid(region, colour, assignment, adjacency) {\n    return adjacency[region].every(neighbour => assignment[neighbour] !== colour);\n}\n\nfunction shuffle(values) {\n    const result = [...values];\n    for (let i = result.length - 1; i > 0; i--) {\n        const j = Math.floor(Math.random() * (i + 1));\n        [result[i], result[j]] = [result[j], result[i]];\n    }\n    return result;\n}\n\nfunction solve(map, options = {}) {\n    const { stepLimit = 1000, randomize = false, guidance = {}, retries = 0,\n        llmCalls = 0, checker = isValid } = options;\n    if (!Number.isInteger(stepLimit) || stepLimit < 0) throw new Error('Invalid step limit');\n    // Accept guidance only if it is a complete permutation of the original list.\n    function order(values, suggested) {\n        if (Array.isArray(suggested) && suggested.length === values.length &&\n            new Set(suggested).size === values.length && suggested.every(v => values.includes(v))) {\n            return [...suggested];\n        }\n        return randomize ? shuffle(values) : [...values];\n    }\n    const regions = order(map.regions, guidance.regionOrder);\n    const colours = order(map.colours, guidance.colourOrder);\n    const assignment = Object.create(null);\n    let steps = 0, backtracks = 0;\n    const conflicts = [];\n    const trace = [];\n\n    function backtrack(index) {\n        if (index === regions.length) return 'solved';\n        const region = regions[index];\n        for (const colour of colours) {\n            if (steps >= stepLimit) {\n                return 'stalled';\n                //reset step limit? stepLimit += initialStepLimit;\n                //does llm solve the rest or just do a part?\n                //llmCalls++;\n                //return askLLM(assignment, map.adjacency);\n            }\n            steps++;\n            if (!checker(region, colour, assignment, map.adjacency)) {\n                conflicts.push(`${region} cannot be ${colour}`);\n                continue;\n            }\n            assignment[region] = colour;\n            trace.push({ action: 'assign', region, colour });\n            const status = backtrack(index + 1);\n            // Preserve the partial assignment when the budget runs out.\n            if (status === 'unsatisfiable') {\n                // undo and get ready to try the next colour\n                delete assignment[region];\n                backtracks++;\n                trace.push({ action: 'undo', region, colour });\n            }\n            else // stalled or solved\n                return status;\n        }\n        return 'unsatisfiable';\n    }\n\n    const status = backtrack(0);\n    return { assignment: { ...assignment }, conflicts, steps, retries, llmCalls,\n        status, backtracks, trace };\n}\n\n\nmodule.exports = { solve, isValid };\n\n\n// n8n Code node (Run Once for All Items).\n// Input may be a direct map or { map, options }; Webhook bodies are supported.\nreturn $input.all().map(item => {\n    const input = item.json.body ?? item.json;\n    const map = input.map ?? input;\n    const options = input.options ?? {};\n    return { json: { map, options, ...solve(map, options) } };\n});\n\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        0
+      ],
+      "id": "fd22d57b-a35f-4b61-a0df-acd2cad4088e",
+      "name": "Code in JavaScript"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "6b0f2baf-4856-40bf-ab08-c8d4fa8bc4bd",
+  "meta": {
+    "instanceId": "25f28eddad930c8a142b1f4a0b0e5b48da41df533d03c464644f5c1e953cc2a8"
+  },
+  "nodeGroups": [],
+  "id": "X5k5I31jDrlaqFpg",
+  "tags": []
+}
