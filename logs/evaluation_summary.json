@@ -37,5 +37,44 @@
     "avgBacktracks": "81.44",
     "avgRetries": "0.00",
     "llmCalls": 0
+  },
+  {
+    "map": "australia",
+    "method": "With LLM",
+    "trials": 25,
+    "solved": 25,
+    "stalled": 0,
+    "successRate": "100.00%",
+    "stallRate": "0.00%",
+    "avgSteps": "22.60",
+    "avgBacktracks": "3.36",
+    "avgRetries": "0.00",
+    "llmCalls": 0
+  },
+  {
+    "map": "canada",
+    "method": "With LLM",
+    "trials": 25,
+    "solved": 25,
+    "stalled": 0,
+    "successRate": "100.00%",
+    "stallRate": "0.00%",
+    "avgSteps": "233.60",
+    "avgBacktracks": "69.80",
+    "avgRetries": "0.08",
+    "llmCalls": 2
+  },
+  {
+    "map": "hard_random",
+    "method": "With LLM",
+    "trials": 25,
+    "solved": 25,
+    "stalled": 0,
+    "successRate": "100.00%",
+    "stallRate": "0.00%",
+    "avgSteps": "293.88",
+    "avgBacktracks": "88.32",
+    "avgRetries": "0.16",
+    "llmCalls": 4
   }
 ]
