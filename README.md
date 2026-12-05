@@ -1,4 +1,3 @@
-# Map-Colouring-CSP
 
 # Map Colouring CSP with LLM Fallback in n8n
 
