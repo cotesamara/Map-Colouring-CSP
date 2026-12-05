@@ -1,17 +1,24 @@
 
 # Map Colouring CSP with LLM Fallback in n8n
 
-CP468: Artificial Intelligence Term Project — Group 4
+CP468: Artificial Intelligence Term Project - Group 4
 
 ## Project Overview
+This repository contains our Group 4 term project for
+CP468: Artificial Intelligence at Wilfrid Laurier University.
 
-This project implements a map colouring constraint satisfaction
-problem (CSP) using backtracking search and n8n. When the search
-stalls, the solver uses the Gemini API to suggest a new region
-and colour ordering before retrying.
+Our project, Adaptive Map-Colouring CSP Solver with LLM-Aided
+Fallback, focuses on solving map colouring constraint
+satisfaction problems (CSPs) using backtracking search and n8n.
 
-We also compare LLM-assisted backtracking with baseline
-backtracking and a traditional degree heuristic.
+When backtracking gets stuck, we use the Google Gemini API
+to suggest a new region and colour ordering before retrying
+the search.
+
+We also compare baseline backtracking, LLM-assisted
+backtracking, and the traditional degree heuristic to
+evaluate their success rates, search efficiency, and
+ability to recover from stalled searches.
 
 ## Prerequisites
 
