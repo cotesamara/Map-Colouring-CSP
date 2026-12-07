@@ -1,0 +1,307 @@
+{
+  "name": "Map Colouring CSP - Complete Pipeline",
+  "nodes": [
+    {
+      "parameters": {
+        "jsCode": "// Role B - Afeefa: checks the map sent to the webhook before solving\nfunction validateMap(map) {\n  const errors = [];\n  if (!Array.isArray(map.regions) || !map.adjacency || !Array.isArray(map.colours)) {\n    errors.push('Map needs regions, adjacency and colours');\n    return errors;\n  }\n  for (const region of map.regions) {\n    for (const neighbour of map.adjacency[region] || []) {\n      if (!map.regions.includes(neighbour)) {\n        errors.push(`${neighbour} is not in the regions list`);\n      } else if (!(map.adjacency[neighbour] || []).includes(region)) {\n        errors.push(`${region}-${neighbour} is only listed one way`);\n      }\n    }\n  }\n  return errors;\n}\n\nreturn $input.all().map(item => {\n  const input = item.json.body ?? item.json;\n  const map = input.map ?? input;\n  const errors = validateMap(map);\n  return { json: { map, options: input.options ?? {}, valid: errors.length === 0, errors } };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -272,
+        128
+      ],
+      "id": "8afa6b72-10e3-4b97-a40d-fec134633214",
+      "name": "Validate Map"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.valid }}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        -64,
+        128
+      ],
+      "id": "f569e5ae-b671-4eb8-843b-5f93c77690f4",
+      "name": "Is Map Valid?"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Role A - Bryson: Initial Backtracking Search\nfunction isValid(region, colour, assignment, adjacency) {\n    return adjacency[region].every(neighbour => assignment[neighbour] !== colour);\n}\n\nfunction shuffle(values) {\n    const result = [...values];\n    for (let i = result.length - 1; i > 0; i--) {\n        const j = Math.floor(Math.random() * (i + 1));\n        [result[i], result[j]] = [result[j], result[i]];\n    }\n    return result;\n}\n\nfunction solve(map, options = {}) {\n    const { stepLimit = 1000, randomize = false, guidance = {}, retries = 0,\n        llmCalls = 0, checker = isValid } = options;\n    if (!Number.isInteger(stepLimit) || stepLimit < 0) throw new Error('Invalid step limit');\n    function order(values, suggested) {\n        if (Array.isArray(suggested) && suggested.length === values.length &&\n            new Set(suggested).size === values.length && suggested.every(v => values.includes(v))) {\n            return [...suggested];\n        }\n        return randomize ? shuffle(values) : [...values];\n    }\n    const regions = order(map.regions, guidance.regionOrder);\n    const colours = order(map.colours, guidance.colourOrder);\n    const assignment = Object.create(null);\n    let steps = 0, backtracks = 0;\n    const conflicts = [];\n    const trace = [];\n\n    function backtrack(index) {\n        if (index === regions.length) return 'solved';\n        const region = regions[index];\n        for (const colour of colours) {\n            if (steps >= stepLimit) {\n                return 'stalled';\n            }\n            steps++;\n            if (!checker(region, colour, assignment, map.adjacency)) {\n                conflicts.push(`${region} cannot be ${colour}`);\n                continue;\n            }\n            assignment[region] = colour;\n            trace.push({ action: 'assign', region, colour });\n            const status = backtrack(index + 1);\n            if (status === 'unsatisfiable') {\n                delete assignment[region];\n                backtracks++;\n                trace.push({ action: 'undo', region, colour });\n            }\n            else\n                return status;\n        }\n        return 'unsatisfiable';\n    }\n\n    const status = backtrack(0);\n    return { assignment: { ...assignment }, conflicts, steps, retries, llmCalls,\n        status, backtracks, trace };\n}\n\nreturn $input.all().map(item => {\n    const input = item.json.body ?? item.json;\n    const map = input.map ?? input;\n    const options = input.options ?? {};\n    return { json: { map, options, ...solve(map, options) } };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        176,
+        32
+      ],
+      "id": "100b2a5d-998f-407d-a5b0-e9f143167025",
+      "name": "Search Solver (Attempt 1)"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{ $json.status }}",
+              "value2": "stalled"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        400,
+        32
+      ],
+      "id": "a57e12b5-8a8e-4e38-9a2c-b325257cd537",
+      "name": "Did Solver Stall?"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Role C - Samara: Build the prompt for Gemini\nconst items = $input.all();\n\nreturn items.map(item => {\n  const data = item.json;\n  const map = data.map;\n  const recentConflicts = (data.conflicts || []).slice(-10);\n\n  const prompt = `You are helping a map-colouring CSP solver that got stuck (stalled).\nSuggest a better ordering of regions and colours so backtracking finishes faster.\n\nMap regions (must include ALL of them once): ${JSON.stringify(map.regions)}\nAdjacency (neighbours): ${JSON.stringify(map.adjacency)}\nAvailable colours (must include ALL of them once): ${JSON.stringify(map.colours)}\nRecent conflicts where it got stuck: ${JSON.stringify(recentConflicts)}\n\nNote: Put regions with the most neighbours (highest degree) first.\n\nReply ONLY with valid JSON in this exact format, no markdown or extra text:\n{\n  \"regionOrder\": [\"region1\", \"region2\"],\n  \"colourOrder\": [\"colour1\", \"colour2\"]\n}`;\n\n  return {\n    json: {\n      ...data,\n      geminiPrompt: prompt\n    }\n  };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        640,
+        -96
+      ],
+      "id": "d2af70ef-707c-4251-b59f-e579b8840f98",
+      "name": "Build Prompt"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ contents: [{ parts: [{ text: $json.geminiPrompt }] }] }) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        848,
+        -96
+      ],
+      "id": "1b536a94-8f8d-44d8-b443-5311c4e7cf25",
+      "name": "HTTP Request",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "rMalV1cYluhpGuaO",
+          "name": "Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Role C - Samara: Parse and validate Gemini reply\nconst items = $input.all();\n\nreturn items.map((item, index) => {\n  const prevData = $('Build Prompt').all()[index].json;\n  const map = prevData.map;\n  const oldOptions = prevData.options || {};\n\n  let rawText = item.json?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';\n  rawText = rawText.replace(/```json/gi, '').replace(/```/g, '').trim();\n\n  let parsed = {};\n  try {\n    parsed = JSON.parse(rawText);\n  } catch (e) {\n    parsed = {};\n  }\n\n  const validRegions = Array.isArray(parsed.regionOrder) &&\n    parsed.regionOrder.length === map.regions.length &&\n    new Set(parsed.regionOrder).size === map.regions.length &&\n    parsed.regionOrder.every(r => map.regions.includes(r));\n\n  const validColours = Array.isArray(parsed.colourOrder) &&\n    parsed.colourOrder.length === map.colours.length &&\n    new Set(parsed.colourOrder).size === map.colours.length &&\n    parsed.colourOrder.every(c => map.colours.includes(c));\n\n  const guidance = {};\n  if (validRegions) guidance.regionOrder = parsed.regionOrder;\n  if (validColours) guidance.colourOrder = parsed.colourOrder;\n\n  return {\n    json: {\n      map,\n      options: {\n        ...oldOptions,\n        guidance,\n        retries: (oldOptions.retries || 0) + 1,\n        llmCalls: (oldOptions.llmCalls || 0) + 1\n      }\n    }\n  };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1072,
+        -96
+      ],
+      "id": "db9cb848-21bb-4754-b43a-bd2517de121e",
+      "name": "Parse Reply"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Role A - Bryson: Retry Backtracking Search with LLM Guidance\nfunction isValid(region, colour, assignment, adjacency) {\n    return adjacency[region].every(neighbour => assignment[neighbour] !== colour);\n}\n\nfunction shuffle(values) {\n    const result = [...values];\n    for (let i = result.length - 1; i > 0; i--) {\n        const j = Math.floor(Math.random() * (i + 1));\n        [result[i], result[j]] = [result[j], result[i]];\n    }\n    return result;\n}\n\nfunction solve(map, options = {}) {\n    const { stepLimit = 1000, randomize = false, guidance = {}, retries = 0,\n        llmCalls = 0, checker = isValid } = options;\n    if (!Number.isInteger(stepLimit) || stepLimit < 0) throw new Error('Invalid step limit');\n    function order(values, suggested) {\n        if (Array.isArray(suggested) && suggested.length === values.length &&\n            new Set(suggested).size === values.length && suggested.every(v => values.includes(v))) {\n            return [...suggested];\n        }\n        return randomize ? shuffle(values) : [...values];\n    }\n    const regions = order(map.regions, guidance.regionOrder);\n    const colours = order(map.colours, guidance.colourOrder);\n    const assignment = Object.create(null);\n    let steps = 0, backtracks = 0;\n    const conflicts = [];\n    const trace = [];\n\n    function backtrack(index) {\n        if (index === regions.length) return 'solved';\n        const region = regions[index];\n        for (const colour of colours) {\n            if (steps >= stepLimit) {\n                return 'stalled';\n            }\n            steps++;\n            if (!checker(region, colour, assignment, map.adjacency)) {\n                conflicts.push(`${region} cannot be ${colour}`);\n                continue;\n            }\n            assignment[region] = colour;\n            trace.push({ action: 'assign', region, colour });\n            const status = backtrack(index + 1);\n            if (status === 'unsatisfiable') {\n                delete assignment[region];\n                backtracks++;\n                trace.push({ action: 'undo', region, colour });\n            }\n            else\n                return status;\n        }\n        return 'unsatisfiable';\n    }\n\n    const status = backtrack(0);\n    return { assignment: { ...assignment }, conflicts, steps, retries, llmCalls,\n        status, backtracks, trace };\n}\n\nreturn $input.all().map(item => {\n    const input = item.json.body ?? item.json;\n    const map = input.map ?? input;\n    const options = input.options ?? {};\n    return { json: { map, options, ...solve(map, options) } };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1296,
+        -96
+      ],
+      "id": "9cd5627f-7c41-418f-8aa2-7b6557d1020e",
+      "name": "Search Solver (Retry)"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Role D - Logging and Evaluation\nconst results = [];\n\nfor (const item of $input.all()) {\n    const data = item.json;\n    const map = data.map;\n    const assignment = data.assignment || {};\n\n    let valid = null;\n    if (map.regions && map.adjacency && map.colours) {\n        valid = map.regions.every(region =>\n            map.colours.includes(assignment[region]) &&\n            map.adjacency[region].every(neighbour =>\n                assignment[region] !== assignment[neighbour]\n            )\n        );\n    }\n\n    const log = {\n        map: map.name,\n        timestamp: new Date().toISOString(),\n        status: data.status,\n        success: data.status === \"solved\" && valid === true,\n        validColouring: valid,\n        steps: data.steps,\n        backtracks: data.backtracks,\n        retries: data.retries,\n        llmCalls: data.llmCalls,\n        llmUsed: data.llmCalls > 0,\n        assignment: assignment\n    };\n\n    results.push({ json: log });\n}\n\nreturn results;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1536,
+        32
+      ],
+      "id": "74ea4aa1-9883-4561-9b7c-4d8d1c3fd38e",
+      "name": "Log Results"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -480,
+        -64
+      ],
+      "id": "6170620d-887d-4b75-a1aa-c5955cb420a6",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"map\": {\n    \"name\": \"canada\",\n    \"regions\": [\"BC\", \"AB\", \"SK\", \"MB\", \"ON\", \"QC\", \"NB\", \"NS\", \"PE\", \"NL\", \"YT\", \"NT\", \"NU\"],\n    \"adjacency\": {\n      \"BC\": [\"YT\", \"NT\", \"AB\"],\n      \"AB\": [\"BC\", \"NT\", \"SK\"],\n      \"SK\": [\"AB\", \"NT\", \"MB\"],\n      \"MB\": [\"SK\", \"NU\", \"ON\"],\n      \"ON\": [\"MB\", \"QC\"],\n      \"QC\": [\"ON\", \"NB\", \"NL\"],\n      \"NB\": [\"QC\", \"NS\", \"PE\"],\n      \"NS\": [\"NB\", \"PE\"],\n      \"PE\": [\"NB\", \"NS\"],\n      \"NL\": [\"QC\"],\n      \"YT\": [\"BC\", \"NT\"],\n      \"NT\": [\"YT\", \"BC\", \"AB\", \"SK\", \"NU\"],\n      \"NU\": [\"NT\", \"MB\"]\n    },\n    \"colours\": [\"blue\", \"green\", \"red\"]\n  },\n  \"options\": {\n    \"stepLimit\": 5,\n    \"randomize\": false\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -448,
+        128
+      ],
+      "id": "67276aa6-0e1e-479f-9e2a-988891d04cd4",
+      "name": "Edit Fields"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Validate Map": {
+      "main": [
+        [
+          {
+            "node": "Is Map Valid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Map Valid?": {
+      "main": [
+        [
+          {
+            "node": "Search Solver (Attempt 1)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search Solver (Attempt 1)": {
+      "main": [
+        [
+          {
+            "node": "Did Solver Stall?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Did Solver Stall?": {
+      "main": [
+        [
+          {
+            "node": "Build Prompt",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Log Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Prompt": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Parse Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Reply": {
+      "main": [
+        [
+          {
+            "node": "Search Solver (Retry)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search Solver (Retry)": {
+      "main": [
+        [
+          {
+            "node": "Log Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Validate Map",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "f1d825d0-6f6c-4c5a-8888-03cc25823abf",
+  "meta": {
+    "instanceId": "4dc99838770fc4e884b9a5b69fa27b1ee455adefffba9c69f74925139d7d4b89"
+  },
+  "nodeGroups": [],
+  "id": "OVzrBgA8y5rvDpFy",
+  "tags": []
+}
