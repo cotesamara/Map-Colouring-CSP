@@ -1,1 +1,211 @@
 // everyones combined code
+// Bryson's code
+// Bryson: put your backtracking code here
+
+// Temporary checker (or not, if sufficient). Feel free to replace with equivalent when integrating.
+function isValid(region, colour, assignment, adjacency) {
+    return adjacency[region].every(neighbour => assignment[neighbour] !== colour);
+}
+
+function shuffle(values) {
+    const result = [...values];
+    for (let i = result.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [result[i], result[j]] = [result[j], result[i]];
+    }
+    return result;
+}
+
+function solve(map, options = {}) {
+    const { stepLimit = 1000, randomize = false, guidance = {}, retries = 0,
+        llmCalls = 0, checker = isValid } = options;
+    if (!Number.isInteger(stepLimit) || stepLimit < 0) throw new Error('Invalid step limit');
+    // Accept guidance only if it is a complete permutation of the original list.
+    function order(values, suggested) {
+        if (Array.isArray(suggested) && suggested.length === values.length &&
+            new Set(suggested).size === values.length && suggested.every(v => values.includes(v))) {
+            return [...suggested];
+        }
+        return randomize ? shuffle(values) : [...values];
+    }
+    const regions = order(map.regions, guidance.regionOrder);
+    const colours = order(map.colours, guidance.colourOrder);
+    const assignment = Object.create(null);
+    let steps = 0, backtracks = 0;
+    const conflicts = [];
+    const trace = [];
+
+    function backtrack(index) {
+        if (index === regions.length) return 'solved';
+        const region = regions[index];
+        for (const colour of colours) {
+            if (steps >= stepLimit) {
+                return 'stalled';
+                //reset step limit? stepLimit += initialStepLimit;
+                //does llm solve the rest or just do a part?
+                //llmCalls++;
+                //return askLLM(assignment, map.adjacency);
+            }
+            steps++;
+            if (!checker(region, colour, assignment, map.adjacency)) {
+                conflicts.push(`${region} cannot be ${colour}`);
+                continue;
+            }
+            assignment[region] = colour;
+            trace.push({ action: 'assign', region, colour });
+            const status = backtrack(index + 1);
+            // Preserve the partial assignment when the budget runs out.
+            if (status === 'unsatisfiable') {
+                // undo and get ready to try the next colour
+                delete assignment[region];
+                backtracks++;
+                trace.push({ action: 'undo', region, colour });
+            }
+            else // stalled or solved
+                return status;
+        }
+        return 'unsatisfiable';
+    }
+
+    const status = backtrack(0);
+    return { assignment: { ...assignment }, conflicts, steps, retries, llmCalls,
+        status, backtracks, trace };
+}
+
+
+// Afeefa's code
+// Afeefa: Colour checker code
+// Rule: regions that share a border can't be the same colour
+
+function isValidColour(region, colour, assignment, adjacency) {// Checks if a region can be given this colour
+  const neighbours = adjacency[region] || [];
+  for (const neighbour of neighbours) {
+    if (assignment[neighbour] === colour) {
+      return false;
+    }
+  }
+  return true;
+}
+
+function findConflicts(assignment, adjacency) { // Finds any neighbours that ended up with the same colour
+  const conflicts = [];
+  for (const region of Object.keys(assignment)) {
+    for (const neighbour of adjacency[region] || []) {
+      if (region < neighbour && assignment[neighbour] === assignment[region]) {// only check each pair once (so we don't get WA-NT and NT-WA)
+        conflicts.push(`${region} and ${neighbour} are both ${assignment[region]}`);
+      }
+    }
+  }
+  return conflicts;
+}
+
+function validateMap(map) {// makes sure the map is set up properly before we try to solve it
+  const errors = [];
+  if (!Array.isArray(map.regions) || !map.adjacency || !Array.isArray(map.colours)) {
+    errors.push('Map needs regions, adjacency and colours');
+    return errors;
+  }
+  for (const region of map.regions) {
+    for (const neighbour of map.adjacency[region] || []) {
+      if (!map.regions.includes(neighbour)) {
+        errors.push(`${neighbour} is not in the regions list`);
+      } else if (!(map.adjacency[neighbour] || []).includes(region)) {
+        errors.push(`${region}-${neighbour} is only listed one way`);
+      }
+    }
+  }
+  return errors;
+}
+
+
+// Samara's code
+// Samara: put your Gemini code here
+/*note for team: In line 31 odd roleC_llm.json we need to replace the placeholder api key 
+with real api key because githun doesnt let you push apis keys */
+// Create a prompt from the stuck solver state and cleans Gemini's reply so it can understand
+
+function buildPrompt(data) {
+  const map = data.map;
+  const recentConflicts = (data.conflicts || []).slice(-10);
+
+  return `You are helping a map-colouring CSP solver that got stuck (stalled).
+Suggest a better ordering of regions and colours so backtracking finishes faster.
+
+Map regions (must include ALL of them once): ${JSON.stringify(map.regions)}
+Adjacency (neighbours): ${JSON.stringify(map.adjacency)}
+Available colours (must include ALL of them once): ${JSON.stringify(map.colours)}
+Recent conflicts where it got stuck: ${JSON.stringify(recentConflicts)}
+
+Note: Put regions with the most neighbours (highest degree) first.
+
+Reply ONLY with valid JSON in this exact format, no markdown or extra text:
+{
+  "regionOrder": ["region1", "region2"],
+  "colourOrder": ["colour1", "colour2"]
+}`;
+}
+
+function parseReply(rawText, map, oldOptions = {}) {
+  // Strip ```json markdown fences if Gemini added them
+  const cleaned = (rawText || '{}')
+    .replace(/```json/gi, '')
+    .replace(/```/g, '')
+    .trim();
+
+  let parsed = {};
+  try {
+    parsed = JSON.parse(cleaned);
+  } catch (e) {
+    parsed = {};
+  }
+
+  // Validate that Gemini included every region and colour once
+  const validRegions =
+    Array.isArray(parsed.regionOrder) &&
+    parsed.regionOrder.length === map.regions.length &&
+    new Set(parsed.regionOrder).size === map.regions.length &&
+    parsed.regionOrder.every(r => map.regions.includes(r));
+
+  const validColours =
+    Array.isArray(parsed.colourOrder) &&
+    parsed.colourOrder.length === map.colours.length &&
+    new Set(parsed.colourOrder).size === map.colours.length &&
+    parsed.colourOrder.every(c => map.colours.includes(c));
+
+  const guidance = {};
+  if (validRegions) guidance.regionOrder = parsed.regionOrder;
+  if (validColours) guidance.colourOrder = parsed.colourOrder;
+
+  return {
+    map,
+    options: {
+      ...oldOptions,
+      guidance,
+      retries: (oldOptions.retries || 0) + 1,
+      llmCalls: (oldOptions.llmCalls || 0) + 1
+    }
+  };
+}
+
+
+// Rabia's code
+const fs = require('fs');
+const path = require('path');
+
+const API_KEY = process.env.GEMINI_API_KEY;
+const MODEL = 'gemini-3.5-flash-lite';
+
+// Check if the colouring is valid
+function validate(map, assignment) {
+    return map.regions.every(region =>
+        map.colours.includes(assignment[region]) &&
+        map.adjacency[region].every(neighbour =>
+            assignment[region] !== assignment[neighbour]
+        )
+    );
+}
+
+// Request guidance from Gemini
+async function getGuidance(prompt) {
+    const response = await fetch(
+        `
